@@ -30,8 +30,10 @@ app.get('/api/posts', (req, res) => {
 });
 
 // Estrategia Login (local)
-passport.use('local,
+passport.use('local',
+    // Passport strategy configuration
+);
     
 
 
-    '
+    
