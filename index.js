@@ -1,39 +1,34 @@
-//configuracion de variables de entorno
+// Configuración de variables de entorno
 require('dotenv').config();
 
 const express = require('express');
+const cors = require('cors');
 const db = require('./models');
-const {sequelize} = db;
+const { sequelize } = db;
 
-
-// Inicializamos la aplicacion
+// Inicializamos la aplicación
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Iniciar el servidor
-app.listen(PORT, () => {
-    console.log(`Servidor iniciado en el puerto ${PORT}`)
-});
-
-//Middleware
+// Middlewares
 app.use(cors());
 app.use(express.json());
 
 // Ruta base (http://localhost:3000/)
 app.get('/', (req, res) => {
-    res.json({ message: 'Bienvenido a la API del Blog de Hybridge' })
+    res.json({ message: 'Bienvenido a la API del Blog de Hybridge' });
 });
 
-//GET - Obtener todos los posts
+// GET - Obtener todos los posts
 app.get('/api/posts', (req, res) => {
-   
+    res.json({ message: 'Ruta de posts lista' });
 });
 
-// Estrategia Login (local)
-passport.use('local',
-    // Passport strategy configuration
-);
-    
+// Estrategia Login (local) - Descomentar e importar passport cuando la configures
+// const passport = require('passport');
+// passport.use('local', ...);
 
-
-    
+// Iniciar el servidor
+app.listen(PORT, () => {
+    console.log(`Servidor iniciado en el puerto ${PORT}`);
+});

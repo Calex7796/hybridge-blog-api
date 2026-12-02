@@ -15,7 +15,7 @@ module.exports = (sequelize, DataTypes) => {
   }
   Author.init({
     name: DataTypes.STRING,
-    deleteAt: DataTypes.DATE
+    deletedAt: DataTypes.DATE
   }, {
     sequelize,
     modelName: 'Author',
